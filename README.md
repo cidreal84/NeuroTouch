@@ -23,29 +23,42 @@ See `docs/architecture.md` and `docs/equations.md` for model assumptions and lim
 > A single-neuron model is not a model of a brain or even of a touch receptor. See
 > `docs/equations.md` for every simplification.
 
-## Setup (macOS, Python 3.11+)
+## Setup & Execution Reference
 
-    python3 -m venv .venv && source .venv/bin/activate
-    pip install -e ".[dev]"
+> **Note:** The commands below document how the environment, validation suite, and experiments are
+> structured for reference (see [License](#license) for usage terms). Developed on macOS with Python
+> 3.11+ using standard cross-platform Python and PySide6 dependencies.
 
-## Run
+### Environment
 
-    pytest                                        # validation suite
-    python experiments/01_hh_action_potential.py  # -> experiments/output/
-    python experiments/02_current_frequency.py    # -> experiments/output/02_current_frequency/
-    python experiments/03_coupled_neurons.py      # -> experiments/output/03_coupled_neurons/
-    python experiments/04_synaptic_delay.py       # -> experiments/output/04_synaptic_delay/
-    python experiments/05_multineuron_network.py  # -> experiments/output/05_multineuron_network/
-    python experiments/06_network_dynamics.py     # -> experiments/output/06_network_dynamics/
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+```
+
+### Validation & Experiments
+
+```bash
+pytest                                        # validation suite
+python experiments/01_hh_action_potential.py  # -> experiments/output/
+python experiments/02_current_frequency.py    # -> experiments/output/02_current_frequency/
+python experiments/03_coupled_neurons.py      # -> experiments/output/03_coupled_neurons/
+python experiments/04_synaptic_delay.py       # -> experiments/output/04_synaptic_delay/
+python experiments/05_multineuron_network.py  # -> experiments/output/05_multineuron_network/
+python experiments/06_network_dynamics.py     # -> experiments/output/06_network_dynamics/
+```
 
 ## Neuron Laboratory (interactive GUI)
 
-    pip install -e ".[gui]"          # adds PySide6
-    python -m gui                    # or: neurotouch-lab
+```bash
+pip install -e ".[gui]"          # adds PySide6
+python -m gui                    # or: neurotouch-lab
+```
 
-Controls: applied current, g_Na, g_K, g_L, C_m, initial voltage, duration, RK4 time step;
-Run / Stop / Reset / Restore defaults / Export CSV. Graphs: V(t), ionic currents, gates m, h, n.
-Definitions and limits: `docs/interface.md`.
+- **Controls:** applied current, `g_Na`, `g_K`, `g_L`, `C_m`, initial voltage, duration, RK4 time step;
+  Run / Stop / Reset / Restore defaults / Export CSV.
+- **Graphs:** `V(t)`, ionic currents, and gating variables `m`, `h`, `n`.
+- **Details:** definitions and parameter limits are documented in `docs/interface.md`.
 
 ## Layout
 
@@ -60,7 +73,7 @@ Definitions and limits: `docs/interface.md`.
 | `experiments/` | Runnable scripts that produce figures |
 | `docs/` | Architecture, equations, validation, interface notes, and README images |
 
-Units everywhere: ms, mV, uF/cm^2, mS/cm^2, uA/cm^2, degC.
+Units everywhere: `ms`, `mV`, `uF/cm^2`, `mS/cm^2`, `uA/cm^2`, `degC`.
 
 ## Figures
 
@@ -74,5 +87,7 @@ work are kept separate there.
 
 ## License
 
-All rights reserved. This code is visible for viewing only. Nothing in this repository grants
-permission to use, copy, modify, or distribute it. See `LICENSE`.
+Copyright (c) 2026 Kevin. All rights reserved.  
+This repository is publicly visible for viewing only. No permission is granted to use, run, copy,
+modify, or distribute any part of this code, documentation, data, or figures without prior written
+permission. See [LICENSE](LICENSE) for full terms.
