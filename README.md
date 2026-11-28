@@ -1,4 +1,4 @@
-# NeuroTouch
+# NeuroTouch (Working title)
 
 Biologically grounded computational neuroscience, built from single neurons upward.
 
