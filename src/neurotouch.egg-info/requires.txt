@@ -1,0 +1,9 @@
+numpy
+scipy
+matplotlib
+
+[dev]
+pytest
+
+[gui]
+PySide6

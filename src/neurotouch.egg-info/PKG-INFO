@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: neurotouch
+Version: 0.1.0
+Summary: Biologically grounded Hodgkin-Huxley neurons with initial coupled-pair support
+Requires-Python: >=3.11
+Requires-Dist: numpy
+Requires-Dist: scipy
+Requires-Dist: matplotlib
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Provides-Extra: gui
+Requires-Dist: PySide6; extra == "gui"
