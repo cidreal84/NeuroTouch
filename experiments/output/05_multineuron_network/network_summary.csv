@@ -1,0 +1,16 @@
+scenario,neuron_index,spike_count,peak_voltage_mV
+five_independent,0,1,40.502202384882786
+five_independent,1,1,40.502202384882786
+five_independent,2,1,40.502202384882786
+five_independent,3,1,40.502202384882786
+five_independent,4,1,40.502202384882786
+one_connection,0,1,40.502202384882786
+one_connection,1,1,39.935215455577
+one_connection,2,0,-64.99637933119216
+one_connection,3,0,-64.99637933119216
+one_connection,4,0,-64.99637933119216
+two_inputs_to_one_cell,0,1,40.502202384882786
+two_inputs_to_one_cell,1,1,40.502202384882786
+two_inputs_to_one_cell,2,1,40.042932902468415
+two_inputs_to_one_cell,3,0,-64.99637933119216
+two_inputs_to_one_cell,4,0,-64.99637933119216

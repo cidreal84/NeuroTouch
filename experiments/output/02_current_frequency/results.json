@@ -1,0 +1,172 @@
+{
+  "data_kind": "Simulation output of a deterministic Hodgkin-Huxley model (squid giant axon parameters); not an experimental biological measurement.",
+  "research_question": "Does increasing sustained applied current from 10 to 20 uA/cm^2 decrease the steady firing frequency?",
+  "protocol": {
+    "currents_ua_cm2": [
+      10.0,
+      15.0,
+      20.0
+    ],
+    "control_ua_cm2": 10.0,
+    "duration_ms": 200.0,
+    "onset_ms": 10.0,
+    "stimulus_end_ms": 200.0,
+    "stimulus_class": "PulseCurrent (0 before onset)",
+    "integrator": "rk4",
+    "dt_ms": 0.01,
+    "spike_threshold_mv": 0.0,
+    "measurement_window_ms": [
+      110.0,
+      200.0
+    ]
+  },
+  "model": {
+    "parameter_set": "Squid giant axon (HH 1952)",
+    "source": "Hodgkin & Huxley 1952, J Physiol 117:500-544; modern absolute-voltage convention",
+    "temperature_c": 6.3,
+    "resting_state_V_m_h_n": [
+      -64.99637933119216,
+      0.05295508681300749,
+      0.5959941247398675,
+      0.3177323997608642
+    ]
+  },
+  "definitions": {
+    "steady_rate_hz": "1000 / (last inter-spike interval in ms); null if < 2 spikes",
+    "mean_rate_window_hz": "spikes with t in the measurement window / window length * 1000; 0 is a genuine measured zero",
+    "null": "undefined / not measurable, deliberately not reported as a number"
+  },
+  "conditions": [
+    {
+      "current_ua_cm2": 10.0,
+      "n_spikes": 13,
+      "spike_times_ms": [
+        11.901215474276711,
+        26.822641604350412,
+        41.47188031391243,
+        56.10905659109282,
+        70.7453297004349,
+        85.38155254381701,
+        100.01775865928047,
+        114.6539666814575,
+        129.2901883473436,
+        143.92638598243767,
+        158.562599744653,
+        173.1988127061496,
+        187.83501565449518
+      ],
+      "isis_ms": [
+        14.921426130073701,
+        14.649238709562017,
+        14.637176277180394,
+        14.63627310934207,
+        14.636222843382114,
+        14.636206115463466,
+        14.63620802217703,
+        14.636221665886083,
+        14.636197635094078,
+        14.636213762215334,
+        14.636212961496597,
+        14.636202948345584
+      ],
+      "last_isi_ms": 14.636202948345584,
+      "steady_rate_hz": 68.32373147114879,
+      "last_isi_vs_previous_pct": -6.841353729059709e-05,
+      "n_spikes_in_window": 6,
+      "mean_rate_window_hz": 66.66666666666667
+    },
+    {
+      "current_ua_cm2": 15.0,
+      "n_spikes": 15,
+      "spike_times_ms": [
+        11.497150919695011,
+        24.613810781127736,
+        37.35151799787247,
+        50.068326974336564,
+        62.78321974890683,
+        75.4979365889167,
+        88.212638279968,
+        100.92733557494947,
+        113.64203757526792,
+        126.35673309945321,
+        139.0714367935536,
+        151.78613090802511,
+        164.5008360693751,
+        177.21552898910912,
+        189.93023537589636
+      ],
+      "isis_ms": [
+        13.116659861432725,
+        12.737707216744734,
+        12.716808976464094,
+        12.714892774570266,
+        12.71471684000987,
+        12.714701691051303,
+        12.714697294981463,
+        12.714702000318454,
+        12.714695524185288,
+        12.714703694100393,
+        12.714694114471513,
+        12.714705161349997,
+        12.714692919734006,
+        12.714706386787242
+      ],
+      "last_isi_ms": 12.714706386787242,
+      "steady_rate_hz": 78.64908316240565,
+      "last_isi_vs_previous_pct": 0.00010591725117659146,
+      "n_spikes_in_window": 7,
+      "mean_rate_window_hz": 77.77777777777779
+    },
+    {
+      "current_ua_cm2": 20.0,
+      "n_spikes": 17,
+      "spike_times_ms": [
+        11.27077884840451,
+        23.33294806546963,
+        34.931468126902125,
+        46.49988056952268,
+        58.06498705424338,
+        69.62973022980229,
+        81.19443249603745,
+        92.75913018342723,
+        104.32382840035943,
+        115.8885248630232,
+        127.45322367635391,
+        139.0179196499467,
+        150.58261889296313,
+        162.1473145848299,
+        173.71201403080147,
+        185.2767096431823,
+        196.84140906314576
+      ],
+      "isis_ms": [
+        12.06216921706512,
+        11.598520061432495,
+        11.568412442620556,
+        11.565106484720701,
+        11.56474317555891,
+        11.564702266235159,
+        11.564697687389781,
+        11.5646982169322,
+        11.564696462663775,
+        11.564698813330708,
+        11.564695973592777,
+        11.564699243016435,
+        11.564695691866774,
+        11.56469944597157,
+        11.56469561238083,
+        11.56469941996346
+      ],
+      "last_isi_ms": 11.56469941996346,
+      "steady_rate_hz": 86.47003814675536,
+      "last_isi_vs_previous_pct": 3.2924192363154416e-05,
+      "n_spikes_in_window": 8,
+      "mean_rate_window_hz": 88.88888888888889
+    }
+  ],
+  "comparison_to_control": [
+    "15 uA/cm^2 steady rate is higher than control (78.65 vs 68.32 Hz, difference +10.33 Hz).",
+    "20 uA/cm^2 steady rate is higher than control (86.47 vs 68.32 Hz, difference +18.15 Hz)."
+  ],
+  "research_question_answer": "In this simulation the steady (last-ISI) firing rate INCREASED from 68.32 Hz at 10 uA/cm^2 to 86.47 Hz at 20 uA/cm^2 (+18.15 Hz). This describes the model only; it is not a biological measurement."
+}
