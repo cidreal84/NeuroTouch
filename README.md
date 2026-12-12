@@ -96,7 +96,7 @@ purposes.
 Commercial use, redistribution, and distribution of modified versions require prior written
 permission from the copyright holder.
 
-See #LICENSE for the full terms.
+See LICENSE for the full terms.
 ```
 
 
