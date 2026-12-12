@@ -1,4 +1,4 @@
-NeuroTouch
+#NeuroTouch
 
 Biologically Grounded Computational Neuroscience
 
@@ -261,6 +261,6 @@ The source code may be viewed, executed, and modified for personal, educational,
 Commercial use, redistribution, and distribution of modified versions require prior written permission from the copyright holder.
 
 See LICENSE for the complete terms.
-
+,,,
 
 
