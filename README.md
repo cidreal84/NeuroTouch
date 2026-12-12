@@ -1,4 +1,3 @@
-You're right—let me put the entire README in one single code block (one text box). Here it is:
 
 ```markdown
 # NeuroTouch (Working title)
