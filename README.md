@@ -1,216 +1,77 @@
+Aha! Classic codebase plot twist—changing the title at the top while half the files underneath are still rocking the old NeuroTouch (or neurotouch-lab) name is how broken CLI commands happen! 😅🔧
+Two clean ways to handle this depending on where you are with the rename right now:
+ * Keep the README honest to the current code (put a small note about the rename so nobody tries to run sicriyo-lab before you actually rename the package).
+ * Do a quick global Find & Replace in VS Code / terminal so the entire codebase matches SICRIYO all at once.
+Here is the updated README block that matches your actual codebase right now while still proudly wearing the SICRIYO name:
+# SICRIYO
 
-# NeuroTouch (working title)
+*(Formerly working title: NeuroTouch)*
 
-# Biologically Grounded Computational Neuroscience
+Biologically grounded computational neuroscience, built from single neurons upward.
 
-Building neural simulations from individual neurons to interconnected networks.
-NeuroTouch is a computational neuroscience project focused on exploring how biologically grounded neural models behave, communicate, and process sensory-like signals.
-Built from the cellular level upward, the project begins with mathematical models of individual neurons before extending into synaptic communication and multi-neuron networks.
-Its long-term research direction is to investigate how simulated neural systems respond to and process touch-inspired sensory input.
+**Long-term aim:** Study how simulated neural networks process sensory (touch-like) signals.
 
----
-## Research Overview
-NeuroTouch follows a bottom-up approach to computational neuroscience, progressively building from individual cellular dynamics toward interconnected neural systems.
 ![Single Hodgkin-Huxley action potential](docs/images/action_potential.png)
-### Research Progression
-1. **Cellular dynamics** — Understanding how individual neurons generate electrical activity.
-2. **Synaptic communication** — Modeling how neurons influence one another.
-3. **Network dynamics** — Investigating the collective behavior of interconnected neurons.
-4. **Sensory processing** — Exploring how neural networks respond to structured, touch-inspired signals.
-Each stage builds upon the mathematical and computational foundations established by the previous one.
----
-## Project Milestones
-### Milestone 1 — Neuron Laboratory
-**Single-Neuron Modeling**
-Development of a single-compartment Hodgkin–Huxley neuron model.
-Implemented components:
-- Two independent numerical integration methods.
-- Action potential simulation and analysis.
-- Voltage, ionic current, and gating-variable visualization.
-- Automated validation test suite.
-- Interactive PySide6 graphical interface.
+
+## Milestones
+
+* **Milestone 1 — Neuron Laboratory:** A single-compartment Hodgkin-Huxley neuron, two independent integrators, spike analysis, plots, a validation test suite, and an interactive PySide6 GUI.
+* **Milestone 2 (Initial Slice):** Two Hodgkin-Huxley neurons connected via a directed, spike-triggered exponential conductance synapse.
+* **Milestone 3 (Initial Slice):** Multi-neuron networks with summed synaptic currents per cell.
+
 ![Gating variables during the spike](docs/images/gating_variables.png)
-### Milestone 2 — Synaptic Communication
-**Two-Neuron Modeling**
-Introduction of communication between two Hodgkin–Huxley neurons.
-Implemented components:
-- Two independently modeled neurons.
-- Directed synaptic connections.
-- Spike-triggered synaptic activation.
-- Exponential synaptic conductance dynamics.
-This milestone establishes the foundation for studying interactions between individual neurons.
-### Milestone 3 — Neural Networks
-**Multi-Neuron Modeling**
-Extension from a two-neuron system to multi-neuron networks.
-Implemented components:
-- Multiple interconnected neurons.
-- Directed synaptic connections.
-- Summation of synaptic currents at individual neurons.
-- Initial network-level simulation capabilities.
-The objective is to establish a scalable foundation for investigating collective neural behavior.
 ![Directed two-neuron network](docs/images/network_schematic.png)
+
+> **Scientific Scope:** A single-neuron model is not a model of a brain—or even of a touch receptor. See `docs/architecture.md` and `docs/equations.md` for every assumption, simplification, and limitation.
+
 ---
-## Scientific Foundations
-NeuroTouch currently uses the Hodgkin–Huxley framework to represent neuronal electrical dynamics.
-The model describes changes in membrane potential through voltage-dependent ionic conductances and membrane currents.
-All simulations are based on explicitly defined mathematical equations and documented assumptions.
-**Scientific limitations**
-A single-compartment Hodgkin–Huxley neuron is a simplified mathematical model. It does not represent a complete brain, biological touch receptor, or fully developed sensory-processing system.
-For detailed mathematical assumptions and model limitations, see:
-- [`docs/architecture.md`](docs/architecture.md)
-- [`docs/equations.md`](docs/equations.md)
----
-## Technology & Architecture
-| Component | Technology |
-|---|---|
-| Language | Python 3.11+ |
-| Numerical simulation | NumPy / SciPy |
-| Graphical interface | PySide6 |
-| Visualization | Matplotlib |
-| Testing | Pytest |
-### Project Structure
-```text
-NeuroTouch/
-├── src/
-│   ├── biology/        # Parameters, units and gating kinetics
-│   ├── neurons/        # Neuron models and ODE definitions
-│   ├── simulation/     # Integrators, stimuli and network simulation
-│   ├── interface/      # GUI-independent application logic
-│   └── visualization/  # Scientific plotting
-│
-├── gui/                # PySide6 application
-├── tests/              # Automated validation
-├── experiments/        # Reproducible simulation experiments
-├── docs/               # Scientific documentation
-│   └── images/         # Documentation figures
-│
-├── pyproject.toml
-└── README.md
 
-Architectural principle: Biological parameters, mathematical neuron models, numerical integration, application logic, and visualization remain separated to support maintainability and future development.
+## Setup & Execution Reference
 
-Installation
+> **Note:** Developed on macOS with Python 3.11+ using standard cross-platform Python and PySide6 dependencies. Internal package identifiers and CLI entry points still use `neurotouch` during the ongoing rename to **SICRIYO**. See [License](#license) for usage terms.
 
-Requirements
+### 1. Environment Setup
 
-* Python 3.11 or newer
-* macOS, Linux, or Windows
-* Git
-
-Environment Setup
-
-python3 -m venv .venv
-source .venv/bin/activate
+```bash
+python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 
-Running Validation
+2. Validation & Experiments
+pytest                                        # Run validation test suite
+python experiments/01_hh_action_potential.py  # -> experiments/output/
+python experiments/02_current_frequency.py    # -> experiments/output/02_current_frequency/
+python experiments/03_coupled_neurons.py      # -> experiments/output/03_coupled_neurons/
+python experiments/04_synaptic_delay.py       # -> experiments/output/04_synaptic_delay/
+python experiments/05_multineuron_network.py  # -> experiments/output/05_multineuron_network/
+python experiments/06_network_dynamics.py     # -> experiments/output/06_network_dynamics/
 
-pytest
+3. Neuron Laboratory (Interactive GUI)
+pip install -e ".[gui]"          # Installs PySide6
+python -m gui                    # Or run: neurotouch-lab
 
-Running Experiments
-
-python experiments/01_hh_action_potential.py
-python experiments/02_current_frequency.py
-python experiments/03_coupled_neurons.py
-python experiments/04_synaptic_delay.py
-python experiments/05_multineuron_network.py
-python experiments/06_network_dynamics.py
-
-Experiment outputs are written to experiments/output/.
-
-Launching the Neuron Laboratory
-
-pip install -e ".[gui]"
-python -m gui
-
-Alternatively:
-
-neurotouch-lab
-
-Neuron Laboratory Interface
-
-The interactive laboratory provides controls for configuring and observing single-neuron simulations.
-
-Simulation Controls
-
-* Applied current
-* Sodium conductance (g_Na)
-* Potassium conductance (g_K)
-* Leak conductance (g_L)
-* Membrane capacitance (C_m)
-* Initial membrane voltage
-* Simulation duration
-* RK4 integration time step
-
-Available Actions
-
-* Run
-* Stop
-* Reset
-* Restore defaults
-* Export CSV
-
-Visualizations
-
-* Membrane potential over time: V(t)
-* Ionic currents
-* Gating variables: m, h, n
-
-Parameter definitions and interface constraints are documented in docs/interface.md⁠￼.
-
-Units & Conventions
-
-NeuroTouch uses consistent scientific units throughout its simulations.
-
-Quantity	Unit
-Time	ms
-Voltage	mV
-Membrane capacitance	µF/cm²
-Conductance	mS/cm²
-Current density	µA/cm²
-Temperature	°C
-
-Documentation & Validation
-
-Scientific assumptions, implementation details, and validation results are maintained separately from the source code.
-
-Document	Description
-docs/architecture.md	Software architecture
-docs/equations.md	Mathematical equations and model assumptions
-docs/interface.md	GUI controls and parameter constraints
-docs/validation.md	Validation results and implementation status
-
-Documentation figures are generated using docs/make_images.py from the classical Hodgkin–Huxley (1952) equations.
-
-These figures serve as scientific illustrations and are not presented as experimental outputs from the research implementation.
-
-Development Status
-
-NeuroTouch is under active development.
-
-Implemented capabilities and planned research milestones are tracked separately in docs/validation.md.
-
-Development prioritizes:
-
-* Mathematical correctness.
-* Reproducibility.
-* Modular architecture.
-* Scientific transparency.
-* Clearly documented model limitations.
-
+ * Controls: Applied current (I_{\text{app}}), g_{\text{Na}}, g_{\text{K}}, g_{\text{L}}, C_m, initial voltage, duration, and RK4 time step; plus Run, Stop, Reset, Restore defaults, and Export CSV.
+ * Graphs: Membrane voltage V(t), ionic currents, and gating variables (m, h, n).
+ * Details: Definitions and parameter limits are documented in docs/interface.md.
+Repository Layout
+| Path | Role |
+|---|---|
+| src/biology/ | Parameter sets, units, and gating kinetics (no solver code) |
+| src/neurons/ | Neuron models: state and ODE right-hand sides (no time stepping) |
+| src/simulation/ | Stimuli, integrators, run driver, spike analysis, and network simulation |
+| src/interface/ | Qt-free logic powering the Neuron Laboratory GUI |
+| src/visualization/ | Matplotlib figures (returns Figure objects; never calls show()) |
+| tests/ | pytest validation suite |
+| experiments/ | Runnable scripts that generate simulation figures |
+| docs/ | Architecture, equations, validation tracking, interface notes, and figures |
+Standard Units Everywhere: ms, mV, uF/cm^2, mS/cm^2, uA/cm^2, degC
+Figures & Status
+ * Documentation Figures: Images in docs/images/ are generated by docs/make_images.py from the textbook Hodgkin-Huxley (1952) equations for documentation purposes rather than raw research outputs.
+ * Project Status: Experiment logs and validation benchmarks are tracked in docs/validation.md, keeping completed work separate from planned milestones.
 License
-
-Copyright © 2026 Kevin. All rights reserved.
-
-NeuroTouch is source-available under a custom limited-use license.
-
-The source code may be viewed, executed, and modified for personal, educational, and non-commercial research purposes.
-
-Commercial use, redistribution, and distribution of modified versions require prior written permission from the copyright holder.
-
-See LICENSE for the complete terms.
-
-
-
+Copyright (c) 2026 Kevin (cidreal84). All rights reserved.
+SICRIYO (formerly NeuroTouch) is source-available under a custom limited-use license:
+ * Permitted: Viewing, running, and modifying the code for personal, educational, or non-commercial research purposes.
+ * Restricted: Commercial use, redistribution, and distribution of modified versions require prior written permission from the copyright holder.
+See LICENSE for full terms.
 
 
