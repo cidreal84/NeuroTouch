@@ -1,103 +1,266 @@
+NeuroTouch
 
-# NeuroTouch (Working title)
+Biologically Grounded Computational Neuroscience
 
-Biologically grounded computational neuroscience, built from single neurons upward.
+Building neural simulations from individual neurons to interconnected networks.
 
-**Long-term aim:** study how simulated neural networks process sensory (touch-like) signals.
+NeuroTouch is a computational neuroscience project focused on exploring how biologically grounded neural models behave, communicate, and process sensory-like signals.
 
-![Single Hodgkin-Huxley action potential](docs/images/action_potential.png)
+Built from the cellular level upward, the project begins with mathematical models of individual neurons before extending into synaptic communication and multi-neuron networks.
 
-## Milestones
+Its long-term research direction is to investigate how simulated neural systems respond to and process touch-inspired sensory input.
 
-- **Milestone 1 - Neuron Laboratory:** a single-compartment Hodgkin-Huxley neuron, two independent
-  integrators, spike analysis, plots, a validation test suite, and an interactive PySide6 GUI.
-- **Milestone 2 (initial slice):** two Hodgkin-Huxley neurons with a directed, spike-triggered
-  exponential conductance synapse.
-- **Milestone 3 (initial slice):** multi-neuron networks with summed synaptic currents per cell.
+⸻
 
-![Gating variables during the spike](docs/images/gating_variables.png)
+Research Overview
 
-![Directed two-neuron network](docs/images/network_schematic.png)
+NeuroTouch follows a bottom-up approach to computational neuroscience, progressively building from individual cellular dynamics toward interconnected neural systems.
 
-See `docs/architecture.md` and `docs/equations.md` for model assumptions and limitations.
+Research Progression
 
-> A single-neuron model is not a model of a brain or even of a touch receptor. See
-> `docs/equations.md` for every simplification.
+1. Cellular dynamics — Understanding how individual neurons generate electrical activity.
+2. Synaptic communication — Modeling how neurons influence one another.
+3. Network dynamics — Investigating the collective behavior of interconnected neurons.
+4. Sensory processing — Exploring how neural networks respond to structured, touch-inspired signals.
 
-## Setup & Execution Reference
+Each stage builds upon the mathematical and computational foundations established by the previous one.
 
-> **Note:** The commands below document how the environment, validation suite, and experiments are
-> structured for reference (see [License](#license) for usage terms). Developed on macOS with Python
-> 3.11+ using standard cross-platform Python and PySide6 dependencies.
+⸻
 
-### Environment
+Project Milestones
 
-```bash
-python3 -m venv .venv && source .venv/bin/activate
+Milestone 1 — Neuron Laboratory
+
+Single-Neuron Modeling
+
+Development of a single-compartment Hodgkin–Huxley neuron model.
+
+Implemented components:
+
+* Two independent numerical integration methods.
+* Action potential simulation and analysis.
+* Voltage, ionic current, and gating-variable visualization.
+* Automated validation test suite.
+* Interactive PySide6 graphical interface.
+
+Milestone 2 — Synaptic Communication
+
+Two-Neuron Modeling
+
+Introduction of communication between two Hodgkin–Huxley neurons.
+
+Implemented components:
+
+* Two independently modeled neurons.
+* Directed synaptic connections.
+* Spike-triggered synaptic activation.
+* Exponential synaptic conductance dynamics.
+
+This milestone establishes the foundation for studying interactions between individual neurons.
+
+Milestone 3 — Neural Networks
+
+Multi-Neuron Modeling
+
+Extension from a two-neuron system to multi-neuron networks.
+
+Implemented components:
+
+* Multiple interconnected neurons.
+* Directed synaptic connections.
+* Summation of synaptic currents at individual neurons.
+* Initial network-level simulation capabilities.
+
+The objective is to establish a scalable foundation for investigating collective neural behavior.
+
+⸻
+
+Scientific Foundations
+
+NeuroTouch currently uses the Hodgkin–Huxley framework to represent neuronal electrical dynamics.
+
+The model describes changes in membrane potential through voltage-dependent ionic conductances and membrane currents.
+
+All simulations are based on explicitly defined mathematical equations and documented assumptions.
+
+Scientific limitations
+
+A single-compartment Hodgkin–Huxley neuron is a simplified mathematical model. It does not represent a complete brain, biological touch receptor, or fully developed sensory-processing system.
+
+For detailed mathematical assumptions and model limitations, see:
+
+* docs/architecture.md
+* docs/equations.md
+
+⸻
+
+Technology & Architecture
+
+Component	Technology
+Language	Python 3.11+
+Numerical simulation	NumPy / SciPy
+Graphical interface	PySide6
+Visualization	Matplotlib
+Testing	Pytest
+
+Project Structure
+
+NeuroTouch/
+├── src/
+│   ├── biology/        # Parameters, units and gating kinetics
+│   ├── neurons/        # Neuron models and ODE definitions
+│   ├── simulation/     # Integrators, stimuli and network simulation
+│   ├── interface/      # GUI-independent application logic
+│   └── visualization/  # Scientific plotting
+│
+├── gui/                # PySide6 application
+├── tests/              # Automated validation
+├── experiments/        # Reproducible simulation experiments
+├── docs/               # Scientific documentation
+│   └── images/         # Documentation figures
+│
+├── pyproject.toml
+└── README.md
+
+Architectural principle: Biological parameters, mathematical neuron models, numerical integration, application logic, and visualization remain separated to support maintainability and future development.
+
+⸻
+
+Installation
+
+Requirements
+
+* Python 3.11 or newer
+* macOS, Linux, or Windows
+* Git
+
+Environment Setup
+
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -e ".[dev]"
-```
 
-Validation & Experiments
+Running Validation
 
-```bash
-pytest                                        # validation suite
-python experiments/01_hh_action_potential.py  # -> experiments/output/
-python experiments/02_current_frequency.py    # -> experiments/output/02_current_frequency/
-python experiments/03_coupled_neurons.py      # -> experiments/output/03_coupled_neurons/
-python experiments/04_synaptic_delay.py       # -> experiments/output/04_synaptic_delay/
-python experiments/05_multineuron_network.py  # -> experiments/output/05_multineuron_network/
-python experiments/06_network_dynamics.py     # -> experiments/output/06_network_dynamics/
-```
+pytest
 
-Neuron Laboratory (interactive GUI)
+Running Experiments
 
-```bash
-pip install -e ".[gui]"          # adds PySide6
-python -m gui                    # or: neurotouch-lab
-```
+python experiments/01_hh_action_potential.py
+python experiments/02_current_frequency.py
+python experiments/03_coupled_neurons.py
+python experiments/04_synaptic_delay.py
+python experiments/05_multineuron_network.py
+python experiments/06_network_dynamics.py
 
-· Controls: applied current, g_Na, g_K, g_L, C_m, initial voltage, duration, RK4 time step;
-  Run / Stop / Reset / Restore defaults / Export CSV.
-· Graphs: V(t), ionic currents, and gating variables m, h, n.
-· Details: definitions and parameter limits are documented in docs/interface.md.
+Experiment outputs are written to experiments/output/.
 
-Layout
+Launching the Neuron Laboratory
 
-Path Role
-src/biology/ Parameter sets, units, gating kinetics (no solver code)
-src/neurons/ Neuron models: state and right-hand side of the ODEs (no time stepping)
-src/simulation/ Stimuli, integrators, run driver, spike analysis, network simulation
-src/interface/ Qt-free logic behind the Neuron Laboratory GUI
-src/visualization/ Matplotlib figures (return Figure, never call show)
-tests/ Pytest validation
-experiments/ Runnable scripts that produce figures
-docs/ Architecture, equations, validation, interface notes, and README images
+Install the graphical interface dependencies:
 
-Units everywhere: ms, mV, uF/cm^2, mS/cm^2, uA/cm^2, degC.
+pip install -e ".[gui]"
 
-Figures
+Launch the application:
 
-The images in docs/images/ are generated by docs/make_images.py from the textbook
-Hodgkin-Huxley (1952) equations. They are documentation figures, not outputs of the research code.
+python -m gui
 
-Status
+Alternatively:
 
-Experiments and validation results are tracked in docs/validation.md. Completed and planned
-work are kept separate there.
+neurotouch-lab
+
+⸻
+
+Neuron Laboratory Interface
+
+The interactive laboratory provides controls for configuring and observing single-neuron simulations.
+
+Simulation Controls
+
+* Applied current
+* Sodium conductance (g_Na)
+* Potassium conductance (g_K)
+* Leak conductance (g_L)
+* Membrane capacitance (C_m)
+* Initial membrane voltage
+* Simulation duration
+* RK4 integration time step
+
+Available Actions
+
+* Run
+* Stop
+* Reset
+* Restore defaults
+* Export CSV
+
+Visualizations
+
+* Membrane potential over time: V(t)
+* Ionic currents
+* Gating variables: m, h, n
+
+Parameter definitions and interface constraints are documented in docs/interface.md.
+
+⸻
+
+Units & Conventions
+
+NeuroTouch uses consistent scientific units throughout its simulations.
+
+Quantity	Unit
+Time	ms
+Voltage	mV
+Membrane capacitance	µF/cm²
+Conductance	mS/cm²
+Current density	µA/cm²
+Temperature	°C
+
+⸻
+
+Documentation & Validation
+
+Scientific assumptions, implementation details, and validation results are maintained separately from the source code.
+
+Document	Description
+docs/architecture.md	Software architecture
+docs/equations.md	Mathematical equations and model assumptions
+docs/interface.md	GUI controls and parameter constraints
+docs/validation.md	Validation results and implementation status
+
+Documentation figures are generated using docs/make_images.py from the classical Hodgkin–Huxley (1952) equations.
+
+These figures serve as scientific illustrations and are not presented as experimental outputs from the research implementation.
+
+⸻
+
+Development Status
+
+NeuroTouch is under active development.
+
+Implemented capabilities and planned research milestones are tracked separately in docs/validation.md.
+
+Development prioritizes:
+
+* Mathematical correctness.
+* Reproducibility.
+* Modular architecture.
+* Scientific transparency.
+* Clearly documented model limitations.
+
+⸻
 
 License
 
-Copyright (c) 2026 Kevin. All rights reserved.
+Copyright © 2026 Kevin. All rights reserved.
 
 NeuroTouch is source-available under a custom limited-use license.
-You may view, run, and modify the code for personal, educational, or non-commercial research
-purposes.
 
-Commercial use, redistribution, and distribution of modified versions require prior written
-permission from the copyright holder.
+The source code may be viewed, executed, and modified for personal, educational, and non-commercial research purposes.
 
-See LICENSE for the full terms.
-```
+Commercial use, redistribution, and distribution of modified versions require prior written permission from the copyright holder.
+
+See LICENSE for the complete terms.
 
 
 
