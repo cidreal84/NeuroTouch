@@ -96,9 +96,7 @@ purposes.
 Commercial use, redistribution, and distribution of modified versions require prior written
 permission from the copyright holder.
 
-See for the full terms.
-```bash 
-LICENSE for the full terms.LICENSE
+See #LICENSE for the full terms.
 ```
 
 
