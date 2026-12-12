@@ -1,8 +1,4 @@
-Aha! Classic codebase plot twist—changing the title at the top while half the files underneath are still rocking the old NeuroTouch (or neurotouch-lab) name is how broken CLI commands happen! 😅🔧
-Two clean ways to handle this depending on where you are with the rename right now:
- * Keep the README honest to the current code (put a small note about the rename so nobody tries to run sicriyo-lab before you actually rename the package).
- * Do a quick global Find & Replace in VS Code / terminal so the entire codebase matches SICRIYO all at once.
-Here is the updated README block that matches your actual codebase right now while still proudly wearing the SICRIYO name:
+
 # SICRIYO
 
 *(Formerly working title: NeuroTouch)*
