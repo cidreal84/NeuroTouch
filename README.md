@@ -1,10 +1,10 @@
-OH 😭 You mean the entire finished README, with all the #, ##, ### headings visible in the copyable Markdown, not just the heading outline.
 
-Yes! The full version should be inside one Markdown code block, including the image paths:
+# NeuroTouch (working title)
 
-# NeuroTouch
-### Biologically Grounded Computational Neuroscience
-**Building neural simulations from individual neurons to interconnected networks.**
+
+# Biologically Grounded Computational Neuroscience
+
+Building neural simulations from individual neurons to interconnected networks.
 NeuroTouch is a computational neuroscience project focused on exploring how biologically grounded neural models behave, communicate, and process sensory-like signals.
 Built from the cellular level upward, the project begins with mathematical models of individual neurons before extending into synaptic communication and multi-neuron networks.
 Its long-term research direction is to investigate how simulated neural systems respond to and process touch-inspired sensory input.
