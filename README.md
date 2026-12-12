@@ -96,7 +96,7 @@ purposes.
 Commercial use, redistribution, and distribution of modified versions require prior written
 permission from the copyright holder.
 
-See LICENSE for the full terms. For permission requests, contact the project author via
+See ```bash LICENSE for the full terms. For permission requests, contact the project author via
 GitHub.
 
 ```
